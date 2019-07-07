@@ -224,6 +224,7 @@ import com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSetting
 import com.android.settings.wifi.tether.WifiTetherSettings;
 
 import org.mist.settings.MistSettings;
+import org.mist.settings.fragments.miscellaneous.SmartPixels;
 
 public class SettingsGateway {
 
@@ -437,6 +438,7 @@ public class SettingsGateway {
             SafetyCenterQsFragment.class.getName(),
             MistSettings.class.getName(),
             PrivateDnsSettings.class.getName(),
+            SmartPixels.class.getName(),
     };
 
     public static final String[] SETTINGS_FOR_RESTRICTED = {
@@ -485,7 +487,7 @@ public class SettingsGateway {
             Settings.NavigationModeSettingsActivity.class.getName(),
             Settings.ShadeSettingsActivity.class.getName(),
             Settings.MistSettingsActivity.class.getName(),
-            // MistOS additions
             Settings.PrivateDnsSettingsActivity.class.getName(),
+            Settings.SmartPixelsActivity.class.getName(),
     };
 }
