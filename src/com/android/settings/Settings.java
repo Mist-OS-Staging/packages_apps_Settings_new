@@ -820,4 +820,7 @@ public class Settings extends SettingsActivity {
             }
         }
     }
+
+    /** MistOS additions */
+    public static class PrivateDnsSettingsActivity extends SettingsActivity { /* empty */ }
 }
