@@ -19,9 +19,7 @@ package com.android.settings.gestures;
 import static android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_2BUTTON;
 import static android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_GESTURAL;
 
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
 import android.content.pm.PackageManager;
 
 import com.android.settings.R;
@@ -31,7 +29,6 @@ import com.android.settings.core.BasePreferenceController;
 public class SystemNavigationPreferenceController extends BasePreferenceController {
 
     static final String PREF_KEY_SYSTEM_NAVIGATION = "gesture_system_navigation";
-    private static final String ACTION_QUICKSTEP = "android.intent.action.QUICKSTEP_SERVICE";
 
     public SystemNavigationPreferenceController(Context context, String key) {
         super(context, key);
@@ -55,24 +52,17 @@ public class SystemNavigationPreferenceController extends BasePreferenceControll
 
     /** Returns {@code true} if gesture is available. */
     public static boolean isGestureAvailable(Context context) {
-        // Skip if the swipe up settings are not available
-        if (!context.getResources().getBoolean(
-                com.android.internal.R.bool.config_swipe_up_gesture_setting_available)) {
-            return false;
+        boolean hasNavigationBar = false;
+
+        try {
+            IWindowManager windowManager = WindowManagerGlobal.getWindowManagerService();
+            hasNavigationBar = windowManager.hasNavigationBar(Display.DEFAULT_DISPLAY);
+        } catch (RemoteException ex) {
+            // no window manager? good luck with that
         }
 
-        // Skip if the recents component is not defined
-        final ComponentName recentsComponentName = ComponentName.unflattenFromString(
-                context.getString(com.android.internal.R.string.config_recentsComponentName));
-        if (recentsComponentName == null) {
-            return false;
-        }
-
-        // Skip if the overview proxy service exists
-        final Intent quickStepIntent = new Intent(ACTION_QUICKSTEP)
-                .setPackage(recentsComponentName.getPackageName());
-        if (context.getPackageManager().resolveService(quickStepIntent,
-                PackageManager.MATCH_SYSTEM_ONLY) == null) {
+        // Skip if on-screen navbar is disabled (for devices with hardware keys)
+        if (!hasNavigationBar) {
             return false;
         }
 
