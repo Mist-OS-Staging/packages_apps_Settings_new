@@ -35,7 +35,6 @@ public class AboutDeviceNamePreferenceController extends BasePreferenceControlle
 
     private static final String TAG = "AboutDeviceNameCtrl";
 
-    private static final String KEY_MARKET_NAME_PROP = "ro.product.marketname";
     private static final String KEY_BRAND_NAME_PROP = "ro.product.manufacturer";
     private static final String KEY_DEVICE_NAME_PROP = "ro.product.device";
 
@@ -60,8 +59,7 @@ public class AboutDeviceNamePreferenceController extends BasePreferenceControlle
                 SystemProperties.get(KEY_DEVICE_NAME_PROP, Build.DEVICE));
         if (codename.isEmpty()) codename = DeviceNameUtils.sanitize(fallback);
 
-        String marketName = DeviceNameUtils.sanitize(
-                SystemProperties.get(KEY_MARKET_NAME_PROP, ""));
+        String marketName = DeviceNameUtils.getMarketName();
         if (marketName.isEmpty()) {
             marketName = DeviceNameUtils.sanitize(Build.MODEL);
         }
