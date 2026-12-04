@@ -14,7 +14,7 @@ import com.android.settings.R;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.evolution.display.RefreshRateManager;
+import org.mist.display.RefreshRateManager;
 import org.mist.settings.fragment.PerAppListConfigFragment;
 
 public class PerAppRefreshRateFragment extends PerAppListConfigFragment {

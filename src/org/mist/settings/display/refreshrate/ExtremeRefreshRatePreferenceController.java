@@ -17,7 +17,7 @@ import androidx.appcompat.app.AlertDialog;
 import com.android.settings.R;
 import com.android.settings.core.TogglePreferenceController;
 
-import org.evolution.display.RefreshRateManager;
+import org.mist.display.RefreshRateManager;
 
 public class ExtremeRefreshRatePreferenceController extends TogglePreferenceController {
 
