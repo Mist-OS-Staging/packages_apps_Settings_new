@@ -41,7 +41,7 @@ public class FreeFlowMistifyActivity extends FragmentActivity {
 
     private static final String[][] GROUPS = {
             {"monet_settings", "themes"},
-            {"lock_screen", "status_bar", "quick_settings", "power_menu"},
+            {"lock_screen", "status_bar", "quick_settings", "notifications", "power_menu"},
             {"miscellaneous", "spoofing"}};
 
     private Palette mPalette;
@@ -101,6 +101,8 @@ public class FreeFlowMistifyActivity extends FragmentActivity {
             case "status_bar":
             case "quick_settings":
                 return mPalette.pink;
+            case "notifications":
+                return mPalette.orange;
             case "power_menu":
                 return mPalette.amber;
             case "miscellaneous":
